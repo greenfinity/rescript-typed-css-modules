@@ -20,7 +20,7 @@ Only tested with Next.js and might not work with other frameworks out of the box
 | Input file                       | Generated binding |
 |----------------------------------|-------------------|
 | `*.module.css` / `*.module.scss` | `*_CssModule.res` |
-| `*.global.css` / `*.global.scss` | `*_GlobalCss.res` |
+| `*.global.css` / `*.global.scss` | `*_CssGlobal.res` |
 
 ### Why global CSS support?
 
@@ -30,7 +30,9 @@ Support for global CSS is provided in addition to CSS Modules.
 
 The use case is to access classes in a type safe way from third party css libraries, that emit HTML markup with predefined class names without the use of css modules (e.g. React Aria Components).
 
-Even though global CSS classes aren't scoped, generating typed bindings provides the benefit of compile-time checking that class names exist. If the framework you are using supports bundling by routes (such as NextJS), the global css files will also be bundled together with JavaScript. Regarding duplicates, they should be handled the same way as CSS Modules, or ordinary JavaScript imports. (Checked with NextJS with both the Webpack and the Turbopack builder.)
+Even though global CSS classes aren't scoped, generating typed bindings provides the benefit of compile-time checking that class names exist. If the framework you are using supports bundling by routes (such as NextJS), the global css files will also be bundled together with JavaScript. Regarding duplicates, they should be handled the same way as CSS Modules, or ordinary JavaScript imports. (Checked with NextJS 16.1 and 16.5, with both the Webpack and the Turbopack builder.)
+
+The generated binding imports the stylesheet for its side effect only (`import './Theme.global.css'`), as a global stylesheet has no exports.
 
 ## Installation
 
@@ -173,7 +175,7 @@ type t = {
   "light-mode": string,
   "primary-color": string
 }
-@module("./Button.module.css") external css: t = "default"
+%%raw("import './Theme.global.css'")
 
 // Class names are returned as-is (no hashing)
 let css = ...
