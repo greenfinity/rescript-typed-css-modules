@@ -8,7 +8,7 @@ type t = {
   "shared-class": string
 }
 
-@module("./GlobalTypes.global.css") external _imported: t = "default"
+%%raw("import './GlobalTypes.global.css'")
 
 // Access class names from the fields of the css object.
 // For all classes, the class name is returned as-is: no scoping.

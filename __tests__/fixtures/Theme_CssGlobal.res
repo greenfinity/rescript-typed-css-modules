@@ -7,7 +7,7 @@ type t = {
   "primary-color": string
 }
 
-@module("./Theme.global.css") external _imported: t = "default"
+%%raw("import './Theme.global.css'")
 
 // Access class names from the fields of the css object.
 // For all classes, the class name is returned as-is: no scoping.

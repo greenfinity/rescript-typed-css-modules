@@ -153,9 +153,13 @@ let css = withProxy(css)
 `
   | Global =>
     // Global css will return the css class name as-is: no scoping.
+    // The stylesheet is imported for its side effect only, so that it is bundled
+    // with the modules that use its classes. A global stylesheet has no exports:
+    // a default import of it (an `external … = "default"`) is refused by Turbopack
+    // in newer versions of Next.js.
     prelude +
     `
-@module("./${baseName}") external _imported: t = "default"
+%%raw("import './${baseName}'")
 
 // Access class names from the fields of the css object.
 // For all classes, the class name is returned as-is: no scoping.
